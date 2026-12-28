@@ -1,10 +1,10 @@
 # Builds the API and web client images from source instead of downloading them.
-# For developers: needs the opengeoportal repository next to this folder.
+# For developers: needs the opengeoplatform repository next to this folder.
 #
-#     opengeoportal/            (git clone https://github.com/opengeoportal-org/opengeoportal.git)
+#     opengeoplatform/            (git clone https://github.com/opengeoplatform/opengeoplatform.git)
 #       api/
 #       client/
-#     opengeoportal-deploy/     (this folder)
+#     opengeoplatform-deploy/     (this folder)
 #
 # Add this file after the one you normally use:
 #
@@ -14,9 +14,9 @@
 
 services:
   api:
-    build: ../opengeoportal/api
+    build: ../opengeoplatform/api
     pull_policy: build
 
   client:
-    build: ../opengeoportal/client
+    build: ../opengeoplatform/client
     pull_policy: build

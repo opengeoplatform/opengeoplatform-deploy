@@ -1,17 +1,17 @@
-# OpenGeoPortal with YOUR OWN PostgreSQL/PostGIS and Keycloak (for example on other servers).
+# OpenGeoPlatform with YOUR OWN PostgreSQL/PostGIS and Keycloak (for example on other servers).
 # Starts only the portal itself: the API and the web client.
 #
 #     cp .env.example .env     then fill in the section "Your own database and Keycloak"
 #     docker compose -f docker-compose.external.yml up -d
 #
 # Everything on one machine instead? Use docker-compose.yml (just "docker compose up -d").
-# The images come from the GitHub Container Registry (ghcr.io/opengeoportal-org).
+# The images come from the GitHub Container Registry (ghcr.io/opengeoplatform).
 
-name: opengeoportal
+name: opengeoplatform
 
 services:
   api:
-    image: ghcr.io/opengeoportal-org/api:${OGP_VERSION:-latest}
+    image: ghcr.io/opengeoplatform/api:${OGP_VERSION:-latest}
     restart: unless-stopped
     environment:
       OGP_PUBLIC_URL: ${OGP_PUBLIC_URL:-}
@@ -36,7 +36,7 @@ services:
 
   # The web client. Also forwards /api and /health to the API, so people only need this one port.
   client:
-    image: ghcr.io/opengeoportal-org/client:${OGP_VERSION:-latest}
+    image: ghcr.io/opengeoplatform/client:${OGP_VERSION:-latest}
     restart: unless-stopped
     ports:
       - "${OGP_PORT:-8080}:8080"

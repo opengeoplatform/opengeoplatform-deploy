@@ -1,6 +1,6 @@
 {
   "realm": "ogp",
-  "displayName": "OpenGeoPortal",
+  "displayName": "OpenGeoPlatform",
   "enabled": true,
   "sslRequired": "external",
   "registrationAllowed": false,
@@ -21,7 +21,7 @@
   "clients": [
     {
       "clientId": "ogp-client",
-      "name": "OpenGeoPortal",
+      "name": "OpenGeoPlatform",
       "enabled": true,
       "publicClient": true,
       "standardFlowEnabled": true,
@@ -50,7 +50,7 @@
     },
     {
       "clientId": "ogp-api",
-      "name": "OpenGeoPortal API",
+      "name": "OpenGeoPlatform API",
       "description": "Used by the API itself to manage people (for example the first administrator in the setup wizard)",
       "enabled": true,
       "publicClient": false,

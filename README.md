@@ -1,7 +1,7 @@
 <h1>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/images/ogp-logo-dark.svg">
-    <img src=".github/images/ogp-logo.svg" alt="OpenGeoPortal" width="240">
+    <img src=".github/images/ogp-logo.svg" alt="OpenGeoPlatform" width="240">
   </picture>
 </h1>
 
@@ -9,14 +9,14 @@ An open-source, self-hosted portal for geographic data, maps and apps.
 Content builds on itself: **Data → Services → Layers → Maps → Apps**.
 
 This repository runs the portal with Docker Compose. The portal itself is built in
-[opengeoportal-org/opengeoportal](https://github.com/opengeoportal-org/opengeoportal) and published as images on
+[opengeoplatform/opengeoplatform](https://github.com/opengeoplatform/opengeoplatform) and published as images on
 the GitHub Container Registry:
 
 | Part | Where | Built with |
 |---|---|---|
-| Running it | `opengeoportal-deploy` (this one) | Docker Compose, Keycloak realm, nginx and database settings |
-| Web client | `ghcr.io/opengeoportal-org/client`, from `client/` | Angular, served by nginx |
-| API | `ghcr.io/opengeoportal-org/api`, from `api/` | .NET 10 |
+| Running it | `opengeoplatform-deploy` (this one) | Docker Compose, Keycloak realm, nginx and database settings |
+| Web client | `ghcr.io/opengeoplatform/client`, from `client/` | Angular, served by nginx |
+| API | `ghcr.io/opengeoplatform/api`, from `api/` | .NET 10 |
 | Database | `postgis/postgis` | PostgreSQL 17 + PostGIS |
 | Sign-in | `quay.io/keycloak/keycloak` | Keycloak 26 |
 
@@ -30,8 +30,8 @@ the images are downloaded.
 1. **Get this repository**
 
    ```bash
-   git clone https://github.com/opengeoportal-org/opengeoportal-deploy.git opengeoportal
-   cd opengeoportal
+   git clone https://github.com/opengeoplatform/opengeoplatform-deploy.git opengeoplatform
+   cd opengeoplatform
    ```
 
 2. **Create your settings file**
@@ -124,7 +124,7 @@ realm `ogp` > Realm settings > Localization > Internationalization on, and add t
 
 ## QGIS
 
-The OpenGeoPortal plugin for QGIS (in the `qgis-plugin` folder of the opengeoportal repository) brings portal layers and maps into QGIS and sends QGIS layers to
+The OpenGeoPlatform plugin for QGIS (in the `qgis-plugin` folder of the opengeoplatform repository) brings portal layers and maps into QGIS and sends QGIS layers to
 the portal. People sign in with their portal account in the browser. For that, the portal's Keycloak client accepts
 the address `http://127.0.0.1/*` (the plugin's local sign-in answer); the realm here has it. With your own Keycloak, add it
 in the admin console: realm `ogp` > Clients > `ogp-client` > Valid redirect URIs.
@@ -165,4 +165,4 @@ docker compose down -v --rmi all
 Copyright © 2026 GeoAI Group B.V
 
 These files are free software under the [GNU General Public License](LICENSE), version 3 or (at your option) any later
-version (`GPL-3.0-or-later`), like OpenGeoPortal itself. They come without any warranty.
+version (`GPL-3.0-or-later`), like OpenGeoPlatform itself. They come without any warranty.

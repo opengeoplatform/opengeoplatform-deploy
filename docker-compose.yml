@@ -1,4 +1,4 @@
-# OpenGeoPortal, everything on one machine: database, Keycloak, API and web client.
+# OpenGeoPlatform, everything on one machine: database, Keycloak, API and web client.
 #
 #     cp .env.example .env     then change the passwords in .env
 #     docker compose up -d
@@ -8,7 +8,7 @@
 #
 # Own database or Keycloak on another server? Use docker-compose.external.yml instead.
 
-name: opengeoportal
+name: opengeoplatform
 
 services:
   db:
